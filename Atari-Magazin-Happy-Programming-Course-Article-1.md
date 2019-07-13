@@ -148,11 +148,11 @@ However, if the floppy has been programmed, this buffering would over-write the 
 
 ## Example Programs
 
-It should be noted that a command is called as a subroutine and must therefore be exited with an RTS instruction. You will find a program that does all these tasks in [Listing 1](../blob/DUMP1050/Atari%20Magazin%20Article%201/listing_1.asm) 
+It should be noted that a command is called as a subroutine and must therefore be exited with an RTS instruction. You will find a program that does all these tasks in [Listing 1](../blob/master/DUMP1050/Atari%20Magazin%20Article%201/listing_1.asm) 
 
 It assumes that the new floppy command is in the 8-bit’s RAM at $9000 - $93FF and uploads the new command to the same address space in the floppy’s RAM. The new command has the symbol “X”.
 
-[Listing 2](../blob/DUMP1050/Atari%20Magazin%20Article%201/listing_2.asm) is the new command X, which reads out the floppy ROM. 
+[Listing 2](../blob/master/DUMP1050/Atari%20Magazin%20Article%201/listing_2.asm) is the new command X, which reads out the floppy ROM. 
 
 To understand it, let's first look at how the Atari communicates with its peripherals. 
 
@@ -176,7 +176,7 @@ The Happy then looks up the Command received using tables at $97A0, and the tabl
 
 DAUX and DAUX+1 ($82, $83 in the Happy address space) specify the address for the 256 bytes of ROM memory that should be read. If DAUX+1 is positive, the system switches to the second 4 Kbyte block and sets the highest bit of DAUX+1. Then 256 bytes are copied from ROM to RAM. Thereafter, the system must be switched back to the first 4-kbyte block. Now the computer is signalled that the command is completed. After that, the 256 bytes is returned. 
 
-The program in [Listing 3](../blob/DUMP1050/Atari%20Magazin%20Article%201/listing_3.asm) uses the new X command to read the floppy ROM. If you have all three programs as an object file on a floppy disk, then you proceed as follows: 
+The program in [Listing 3](../blob/master/DUMP1050/Atari%20Magazin%20Article%201/listing_3.asm) uses the new X command to read the floppy ROM. If you have all three programs as an object file on a floppy disk, then you proceed as follows: 
 
 1. In DOS
 

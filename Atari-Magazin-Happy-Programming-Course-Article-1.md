@@ -6,7 +6,7 @@ Most Atari 8-bit owners know that a 1050 disk drive equipped with a Happy enhanc
 
 A Happy 1050 disk drive is basically a small computer that reads and writes data to a floppy disk. The processor (CPU) is a 6502, with 8 KByte ROM and 8 KByte RAM (6K RAM in early models). The onboard CPU is responsible for data exchange between the computer (400/800/XL/XE/etc.) and the floppy disk controller (FDC). 
 
-  In addition to the CPU, RAM and ROM chips, a 6532 RIOT (RAM-IO-Timer https://en.wikipedia.org/wiki/MOS_Technology_6532) chip is included, whose tasks are discussed later in this article.
+  In addition to the CPU, RAM and ROM chips, a 6532 RIOT ([RAM-IO-Timer](https://en.wikipedia.org/wiki/MOS_Technology_6532)) chip is included, whose tasks are discussed later in this article.
 
 As part of the original protection of the Happy's hardware design, the Happy  ROM does not consist of a single 8-KByte block. Instead it is subdivided into two 4-KByte blocks, both of which which occupy the address range $F000 to $FFFF.  Enabling one of the 4-kbyte blocks is done by reading from specific memory addresses:
 
@@ -45,7 +45,7 @@ The onboard RAM range between $8000 and $97FF is addressed by executing an SIO R
 For example, to read the Happy RAM memory at $8200 - $83FF, read (single density 128 byte sectors)  sectors $8200, $8280, $8300, $8380.
 
 ## Floppy Disk Controller (FDC)
-The floppy controller is made by Western Digital and has the designation WD 2793-PL 02. It can be accessed through the registers at the following addresses: 
+The floppy controller is made by Western Digital and has the designation WD 2793-PL 02 - [wikipedia page linking to data sheet](https://en.wikipedia.org/wiki/Western_Digital_FD1771). It can be accessed through the registers at the following addresses: 
 
 * $400 Command Register (Write)
    		(STA $400) 
@@ -148,11 +148,11 @@ However, if the floppy has been programmed, this buffering would over-write the 
 
 ## Example Programs
 
-It should be noted that a command is called as a subroutine and must therefore be exited with an RTS instruction. You will find a program that does all these tasks in Listing 1. 
+It should be noted that a command is called as a subroutine and must therefore be exited with an RTS instruction. You will find a program that does all these tasks in [Listing 1](../blob/DUMP1050/Atari%20Magazin%20Article%201/listing_1.asm) 
 
 It assumes that the new floppy command is in the 8-bit’s RAM at $9000 - $93FF and uploads the new command to the same address space in the floppy’s RAM. The new command has the symbol “X”.
 
-Listing 2 is the new command X, which reads out the floppy ROM. 
+[Listing 2](../blob/DUMP1050/Atari%20Magazin%20Article%201/listing_2.asm) is the new command X, which reads out the floppy ROM. 
 
 To understand it, let's first look at how the Atari communicates with its peripherals. 
 
@@ -176,7 +176,7 @@ The Happy then looks up the Command received using tables at $97A0, and the tabl
 
 DAUX and DAUX+1 ($82, $83 in the Happy address space) specify the address for the 256 bytes of ROM memory that should be read. If DAUX+1 is positive, the system switches to the second 4 Kbyte block and sets the highest bit of DAUX+1. Then 256 bytes are copied from ROM to RAM. Thereafter, the system must be switched back to the first 4-kbyte block. Now the computer is signalled that the command is completed. After that, the 256 bytes is returned. 
 
-The program in Listing 3 1 uses the new X command to read the floppy ROM. If you have all three programs as an object file on a floppy disk, then you proceed as follows: 
+The program in [Listing 3](../blob/DUMP1050/Atari%20Magazin%20Article%201/listing_3.asm) uses the new X command to read the floppy ROM. If you have all three programs as an object file on a floppy disk, then you proceed as follows: 
 
 1. In DOS
 
@@ -186,11 +186,11 @@ The program in Listing 3 1 uses the new X command to read the floppy ROM. If you
 
 4. Start the program from Listing 3 (floppy ROM is loaded into computer)
 
-5. The memory of $6000 - $6FFF is saved as DROM1
+5. Save the memory (DOS option "K. Binary Save") from $6000 - $6FFF as DROM1
 
-6. The memory of $7000 - $7FFF is saved as DROM2
+6. Save the memory (DOS option "K. Binary Save") from $7000 - $7FFF  as DROM2
 
-These two blocks can then be disassembled and edited. 
+These two files (DROM1 and DROM2) can then be disassembled and edited. 
 
 Note that for each “JSR $9600” and “JSR $960A”, a 2-byte address will follow that a Disassembler will surely mistakenly interpret as a command. The introduction of symbolic jump addresses also facilitates the understanding of the floppy operating system. 
 
@@ -226,7 +226,7 @@ To conclude this article I would like to mention a series of important ROM routi
       $F37E  Read track 1 
       $F7DB  Calculate track and sector
 
-## In Happy RAM
+## Happy RAM Addresses
 
 ### Page Zero Variables
 
